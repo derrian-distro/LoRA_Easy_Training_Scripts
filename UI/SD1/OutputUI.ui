@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>OutputForm</class>
+ <widget class="QWidget" name="OutputForm">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>680</width>
+    <height>488</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="0">
+    <widget class="QGroupBox" name="SavingGroupBox">
+     <property name="title">
+      <string>Saving</string>
+     </property>
+     <layout class="QFormLayout" name="formLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="ModelOutputPathLabel">
+        <property name="text">
+         <string>Model Output Path:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <layout class="QHBoxLayout" name="ModelOutputPathLayout">
+        <item>
+         <widget class="DragDropLineEdit" name="ModelOutputPathInput"/>
+        </item>
+        <item>
+         <widget class="QPushButton" name="ModelOutputPathSelector">
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="OutputBaseNameLabel">
+        <property name="text">
+         <string>Output Base Name:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="OutputBaseNameInput"/>
+      </item>
+      <item row="2" column="0" colspan="2">
+       <layout class="QGridLayout" name="SavingGroupBoxLayout1">
+        <item row="0" column="0">
+         <layout class="QHBoxLayout" name="SaveEachLayout">
+          <item>
+           <widget class="QLabel" name="SaveEachLabel">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="text">
+             <string>Save each</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="SpinBox" name="SaveEachInput">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>999999999</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="ComboBox" name="SaveEachSelector">
+            <item>
+             <property name="text">
+              <string>Epoch(s)</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Step(s)</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item row="0" column="1">
+         <layout class="QFormLayout" name="SaveStateLayout">
+          <item row="0" column="0">
+           <widget class="QLabel" name="SaveStateLabel">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="text">
+             <string>Save State:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="ComboBox" name="SaveStateSelector">
+            <item>
+             <property name="text">
+              <string>None</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Yes</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Yes W/ Train End</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="2" column="0">
+    <widget class="QGroupBox" name="ValidationGroupBox">
+     <property name="title">
+      <string>Validation</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="checked">
+      <bool>false</bool>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_2">
+      <item row="0" column="2">
+       <layout class="QFormLayout" name="ValidationSeedLayout">
+        <item row="0" column="0">
+         <widget class="QLabel" name="ValidationSeedLabel">
+          <property name="text">
+           <string>Validation Seed:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="SpinBox" name="ValidationSeedInput">
+          <property name="maximum">
+           <number>9999</number>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="0" column="0">
+       <layout class="QHBoxLayout" name="ValidateEveryLayout">
+        <item>
+         <widget class="QLabel" name="ValidateEveryLabel">
+          <property name="text">
+           <string>Validate Every</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="SpinBox" name="ValidateEveryInput">
+          <property name="minimum">
+           <number>1</number>
+          </property>
+          <property name="maximum">
+           <number>999</number>
+          </property>
+          <property name="value">
+           <number>1</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="ComboBox" name="ValidateEverySelector">
+          <item>
+           <property name="text">
+            <string>Epoch(s)</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>Step(s)</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="0" column="1">
+       <layout class="QFormLayout" name="ValidationStepsLayout">
+        <item row="0" column="0">
+         <widget class="QLabel" name="ValidationStepsLabel">
+          <property name="text">
+           <string>Validation Steps:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="SpinBox" name="ValidationStepsInput">
+          <property name="maximum">
+           <number>999</number>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="1" column="0">
+    <widget class="QGroupBox" name="SampleGroupBox">
+     <property name="title">
+      <string>Sample</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="checked">
+      <bool>false</bool>
+     </property>
+     <layout class="QFormLayout" name="formLayout_3">
+      <item row="0" column="0">
+       <widget class="QLabel" name="SamplePromptFileLabel">
+        <property name="text">
+         <string>Sample prompt File:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <layout class="QHBoxLayout" name="SamplePromptFileLayout">
+        <item>
+         <widget class="DragDropLineEdit" name="SamplePromptFileInput"/>
+        </item>
+        <item>
+         <widget class="QPushButton" name="SamplePromptFileSelector">
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="1" column="0" colspan="2">
+       <layout class="QGridLayout" name="SampleLayout1" columnstretch="0,0,1">
+        <item row="0" column="0">
+         <layout class="QFormLayout" name="SamplerLayout">
+          <item row="0" column="0">
+           <widget class="QLabel" name="SamplerLabel">
+            <property name="text">
+             <string>Sampler:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="ComboBox" name="SamplerSelector">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <item>
+             <property name="text">
+              <string>DDIM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>PNDM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>LMS</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Euler</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Euler a</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Heun</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>DPM 2</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>DPM 2 a</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>DPMSolver</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>DPMSolver++</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>DPMSingle</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>K LMS</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>K Euler</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>K Euler a</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>K DPM 2</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>K DPM 2 a</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item row="0" column="2">
+         <layout class="QHBoxLayout" name="SampleEveryLayout">
+          <item>
+           <widget class="QLabel" name="SampleEveryLabel">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="text">
+             <string>Sample Every</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="SpinBox" name="SampleEveryInput">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>999999999</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="ComboBox" name="SampleEverySelector">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <item>
+             <property name="text">
+              <string>Epoch(s)</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Step(s)</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item row="0" column="1">
+         <widget class="QCheckBox" name="SampleFirstStepEnable">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="text">
+           <string>Sample First Step</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="3" column="0">
+    <widget class="QGroupBox" name="LoggingGroupBox">
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
+     <property name="title">
+      <string>Logging</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="checked">
+      <bool>false</bool>
+     </property>
+     <layout class="QFormLayout" name="formLayout_8">
+      <item row="0" column="0">
+       <widget class="QLabel" name="LoggingOutputFolderLabel">
+        <property name="text">
+         <string>Logging Output Folder:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <layout class="QHBoxLayout" name="LoggingOutputFolderLayout">
+        <item>
+         <widget class="DragDropLineEdit" name="LoggingOutputFolderInput"/>
+        </item>
+        <item>
+         <widget class="QPushButton" name="LoggingOutputFolderSelector">
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="1" column="0" colspan="2">
+       <layout class="QGridLayout" name="LogInputLayout" columnstretch="0,0">
+        <item row="0" column="0">
+         <layout class="QFormLayout" name="LogNamePrefixLayout">
+          <item row="0" column="0">
+           <widget class="QLabel" name="LogNamePrefixLabel">
+            <property name="text">
+             <string>Log Name Prefix:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="LogNamePrefixInput">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item row="0" column="1">
+         <layout class="QFormLayout" name="LogToolLayout">
+          <item row="0" column="0">
+           <widget class="QLabel" name="LogToolLabel">
+            <property name="text">
+             <string>Log Tool:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="ComboBox" name="LogToolSelector">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <item>
+             <property name="text">
+              <string>Tensorboard</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Wandb</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Both</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </item>
+      <item row="2" column="0" colspan="2">
+       <layout class="QGridLayout" name="WandbLayout">
+        <item row="0" column="1">
+         <layout class="QFormLayout" name="WandbAPIKeyLayout">
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="WandbAPIKeyInput">
+            <property name="enabled">
+             <bool>false</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="0">
+           <widget class="QLabel" name="label">
+            <property name="text">
+             <string>Wandb Api Key:</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item row="0" column="0">
+         <layout class="QFormLayout" name="WandbRunNameLayout">
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="WandbRunNameInput">
+            <property name="enabled">
+             <bool>false</bool>
+            </property>
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="0">
+           <widget class="QLabel" name="WandbRunNameLabel">
+            <property name="text">
+             <string>Wandb Run Name:</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>SpinBox</class>
+   <extends>QSpinBox</extends>
+   <header>Replacers.SpinBox.h</header>
+  </customwidget>
+  <customwidget>
+   <class>ComboBox</class>
+   <extends>QComboBox</extends>
+   <header>Replacers.ComboBox.h</header>
+  </customwidget>
+  <customwidget>
+   <class>DragDropLineEdit</class>
+   <extends>QLineEdit</extends>
+   <header>Replacers.DragDropLineEdit.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
